@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- TDLib-এর নামানো ফাইল (খুলতে/শেয়ার করতে) -->
+    <files-path name="tdfiles" path="tdfiles/" />
+    <!-- ক্র্যাশ লগ শেয়ার করার জন্য -->
+    <files-path name="logs" path="logs/" />
+</paths>
