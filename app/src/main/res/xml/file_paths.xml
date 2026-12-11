@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- TDLib-এর নামানো ফাইল (খুলতে/শেয়ার করতে) -->
+    <files-path name="tdfiles" path="tdfiles/" />
+    <!-- এনক্রিপ্টেড ভল্টের ডিক্রিপ্ট-করা অস্থায়ী ফাইল (খুলতে/শেয়ার করতে) -->
+    <cache-path name="vault_plain" path="vault_plain/" />
+    <!-- ক্র্যাশ লগ শেয়ার করার জন্য -->
+    <files-path name="logs" path="logs/" />
+    <!-- ইন্টারনাল স্টোরেজ ব্রাউজার থেকে ফাইল খোলার জন্য -->
+    <external-path name="phone" path="." />
+</paths>
