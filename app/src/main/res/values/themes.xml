@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.UnlimCloud" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <!-- রিসেন্টস/মিনিমাইজের সুরক্ষা-পর্দার রঙ সিস্টেম এখান থেকে নেয় -->
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
