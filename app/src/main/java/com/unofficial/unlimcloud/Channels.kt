@@ -61,6 +61,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
@@ -1881,10 +1882,13 @@ private fun Bubble(m: Msg, isChannel: Boolean, reply: Msg?, onLong: () -> Unit, 
     Row(
         Modifier.fillMaxWidth().background(if (picked) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else Color.Transparent)
             .then(if (onSwipeReply != null && !selecting) Modifier.pointerInput(Unit) {
-                androidx.compose.foundation.gestures.detectHorizontalDragGestures(
+                detectDragGestures(
                     onDragEnd = { if (dragX < -70f) onSwipeReply(); dragX = 0f },
                     onDragCancel = { dragX = 0f }
-                ) { _, d -> dragX = (dragX + d).coerceIn(-110f, 0f) }
+                ) { change, d ->
+                    change.consume()
+                    dragX = (dragX + d.x).coerceIn(-110f, 0f)
+                }
             } else Modifier)
             .offset { androidx.compose.ui.unit.IntOffset(dragX.toInt(), 0) },
         horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start
