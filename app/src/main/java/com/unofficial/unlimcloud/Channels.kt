@@ -2369,6 +2369,7 @@ private fun SharedMediaScreen(chatId: Long, onClose: () -> Unit, header: @Compos
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun MediaCell(m: Msg, cols: Int = 3, onClick: (() -> Unit)? = null, selecting: Boolean = false, picked: Boolean = false, onToggle: () -> Unit = {}) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
