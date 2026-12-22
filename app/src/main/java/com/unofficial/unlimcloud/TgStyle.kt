@@ -276,9 +276,10 @@ fun TgForwardButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.size(32.dp).clip(CircleShape).background(Color(0x66000000)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
             val sc = size.width / 24f
-            androidx.compose.ui.graphics.drawscope.scale(sc, sc, androidx.compose.ui.geometry.Offset.Zero) {
-                drawPath(path, Color.White)
-            }
+            drawContext.canvas.save()
+            drawContext.canvas.scale(sc, sc)
+            drawPath(path, Color.White)
+            drawContext.canvas.restore()
         }
     }
 }
